@@ -1,109 +1,52 @@
-# Welcome to React Router + Cloudflare Workers!
+# Roomi
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/templates/tree/main/react-router-starter-template)
+Book hotel rooms, pools, spas and quiet workspaces **by the hour, during the day**.
+Launching in **DR Congo** (Kinshasa, Lubumbashi) and **South Africa** (Johannesburg, Cape Town, Durban).
 
-![React Router Starter Template Preview](https://imagedelivery.net/wSMYJvS3Xw-n339CbDyDIA/bfdc2f85-e5c9-4c92-128b-3a6711249800/public)
+This repo holds the Roomi website (React Router 7 on Cloudflare Workers), the
+iOS and Android app (Expo, in `mobile/`), and the shared booking logic both use.
 
-<!-- dash-content-start -->
+## What's here
 
-A modern, production-ready template for building full-stack React applications using [React Router](https://reactrouter.com/) and the [Cloudflare Vite plugin](https://developers.cloudflare.com/workers/vite-plugin/).
+| Path | What it is |
+| --- | --- |
+| `shared/` | Plain TypeScript used by web and mobile: types, markets and cities, currencies, French/English copy, search, sample availability, pricing and booking. No dependencies. |
+| `shared/data/hotels.ts` | **Sample hotels.** All fictional, for building and demoing before the partner API exists. |
+| `app/` | The website: home, search with list and map, hotel page with time slots, checkout, confirmation, my bookings, partner page. |
+| `workers/app.ts` | Cloudflare Worker entry. |
+| `mobile/` | iOS and Android app (Expo + Expo Router) using the same `shared/` core. See `mobile/README.md`. |
 
-## Features
+## Booking flow
 
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-- 🔎 Built-in Observability to monitor your Worker
-<!-- dash-content-end -->
+1. **Search** a city, date and experience (day room, pool, spa, workspace).
+2. **Results** as cards plus a map with price pins. Sort by recommended, price or rating.
+3. **Hotel page**: pick a date from the strip, then a time slot on an offer. Sold-out and "2 left" states are shown.
+4. **Checkout**: guest details and a payment method for the hotel's country
+   (DRC: M-Pesa, Orange Money, Airtel Money, Afrimoney, card, pay at hotel; South Africa: card, Instant EFT, SnapScan, pay at hotel).
+5. **Confirmation** with a booking code (`RM-XXXXXX`), directions and cancel.
 
-## Getting Started
+## Markets, language and currency
 
-Outside of this repo, you can start a new project with this template using [C3](https://developers.cloudflare.com/pages/get-started/c3/) (the `create-cloudflare` CLI):
+- French and English throughout (`shared/i18n.ts`). French is the default for visitors from the DRC or with a French browser.
+- Prices are stored and charged in the hotel's currency (USD in the DRC, ZAR in South Africa).
+  Guests can view prices in their local currency (default), USD, CDF or ZAR.
+  The exchange rates in `shared/currency.ts` are **sample values**.
+- Money and dates are formatted by hand in `shared/` so the server, browsers and phones always render the same text.
 
-```bash
-npm create cloudflare@latest -- --template=cloudflare/templates/react-router-starter-template
-```
+## Not real yet (demo mode)
 
-A live public deployment of this template is available at [https://react-router-starter-template.templates.workers.dev](https://react-router-starter-template.templates.workers.dev)
+- Hotels, availability and exchange rates are sample data.
+- Payment is simulated; no money moves. `app/routes/checkout.tsx` marks where a payment provider plugs in.
+- Bookings are stored in the browser (`localStorage`) until accounts and a bookings API exist.
+- Hotel images are illustrated placeholders until partners upload photos.
+- Map tiles come from the public OpenStreetMap server, which is fine for development but should move to a paid tile provider before launch.
 
-### Installation
-
-Install the dependencies:
+## Develop
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
-npm run dev
-```
-
-Your application will be available at `http://localhost:5173`.
-
-## Typegen
-
-Generate types for your Cloudflare bindings in `wrangler.json`:
-
-```sh
-npm run typegen
-```
-
-## Building for Production
-
-Create a production build:
-
-```bash
+npm run dev        # http://localhost:5173
+npm run typecheck
 npm run build
+npm run deploy     # Cloudflare Workers via wrangler
 ```
-
-## Previewing the Production Build
-
-Preview the production build locally:
-
-```bash
-npm run preview
-```
-
-## Deployment
-
-If you don't have a Cloudflare account, [create one here](https://dash.cloudflare.com/sign-up)! Go to your [Workers dashboard](https://dash.cloudflare.com/?to=%2F%3Aaccount%2Fworkers-and-pages) to see your [free custom Cloudflare Workers subdomain](https://developers.cloudflare.com/workers/configuration/routing/workers-dev/) on `*.workers.dev`.
-
-Once that's done, you can build your app:
-
-```sh
-npm run build
-```
-
-And deploy it:
-
-```sh
-npm run deploy
-```
-
-To deploy a preview URL:
-
-```sh
-npx wrangler versions upload
-```
-
-You can then promote a version to production after verification or roll it out progressively.
-
-```sh
-npx wrangler versions deploy
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
