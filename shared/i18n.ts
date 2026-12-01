@@ -8,6 +8,9 @@ const en = {
   "nav.language": "Language",
   "nav.currency": "Currency",
   "nav.localCurrency": "Local",
+  "nav.account": "Account",
+  "account.prefs": "Preferences",
+  "account.signInSoon": "Roomi accounts are coming soon. Your bookings are saved on this phone for now.",
 
   "home.title": "Your hotel for the day",
   "home.subtitle": "Book a room, a pool or a spa for a few hours, at up to 70% off the night price. No overnight stay needed.",
@@ -156,6 +159,9 @@ const fr: Record<MessageKey, string> = {
   "nav.language": "Langue",
   "nav.currency": "Devise",
   "nav.localCurrency": "Locale",
+  "nav.account": "Compte",
+  "account.prefs": "Préférences",
+  "account.signInSoon": "Les comptes Roomi arrivent bientôt. Vos réservations sont enregistrées sur ce téléphone en attendant.",
 
   "home.title": "Votre hôtel pour la journée",
   "home.subtitle": "Réservez une chambre, une piscine ou un spa pour quelques heures, jusqu'à 70 % moins cher que la nuit. Sans dormir sur place.",

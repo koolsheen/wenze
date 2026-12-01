@@ -3,8 +3,8 @@
 Book hotel rooms, pools, spas and quiet workspaces **by the hour, during the day**.
 Launching in **DR Congo** (Kinshasa, Lubumbashi) and **South Africa** (Johannesburg, Cape Town, Durban).
 
-This repo holds the Roomi website (React Router 7 on Cloudflare Workers) and the
-shared booking logic that the iOS and Android apps reuse.
+This repo holds the Roomi website (React Router 7 on Cloudflare Workers), the
+iOS and Android app (Expo, in `mobile/`), and the shared booking logic both use.
 
 ## What's here
 
@@ -14,6 +14,7 @@ shared booking logic that the iOS and Android apps reuse.
 | `shared/data/hotels.ts` | **Sample hotels.** All fictional, for building and demoing before the partner API exists. |
 | `app/` | The website: home, search with list and map, hotel page with time slots, checkout, confirmation, my bookings, partner page. |
 | `workers/app.ts` | Cloudflare Worker entry. |
+| `mobile/` | iOS and Android app (Expo + Expo Router) using the same `shared/` core. See `mobile/README.md`. |
 
 ## Booking flow
 
