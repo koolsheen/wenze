@@ -11,4 +11,9 @@ export default defineConfig({
     reactRouter(),
     tsconfigPaths(),
   ],
+  // Pre-bundle client deps up front so Vite never re-optimises mid-session
+  // (which loads a second copy of React and breaks hooks in dev).
+  optimizeDeps: {
+    include: ["lucide-react", "leaflet"],
+  },
 });
