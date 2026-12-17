@@ -50,3 +50,13 @@ npm run typecheck
 npm run build
 npm run deploy     # Cloudflare Workers via wrangler
 ```
+
+## Back office (`/admin`)
+
+English and French, with three roles defined in `shared/backoffice/access.ts`:
+
+- **Admin**: everything, including user accounts and deleting hotels.
+- **Staff**: Roomi operations. Every hotel and booking, reviews and publishes hotels owners submit. No user accounts, no deleting hotels.
+- **Hotel owner**: only their own hotels. Sees those bookings, adds hotels (published after review), edits rooms and prices, opens and closes time slots and days.
+
+It is a demo until the Roomi API exists: data lives in the browser's localStorage and sign-in picks a demo account without a password. The permission rules are plain TypeScript so the server can enforce the same ones. Run `npm test` for the unit tests.

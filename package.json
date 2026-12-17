@@ -36,6 +36,7 @@
     "typescript": "5.8.3",
     "vite": "^6.0.0",
     "vite-tsconfig-paths": "5.1.4",
+    "vitest": "^3.2.7",
     "wrangler": "4.21.x"
   },
   "scripts": {
@@ -45,7 +46,8 @@
     "deploy": "wrangler deploy",
     "dev": "react-router dev",
     "preview": "npm run build && vite preview",
-    "typecheck": "react-router typegen && tsc -b"
+    "typecheck": "react-router typegen && tsc -b",
+    "test": "vitest run"
   },
   "type": "module"
 }
