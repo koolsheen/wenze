@@ -6,3 +6,4 @@ export * from "./search";
 export * from "./booking";
 export * from "./i18n";
 export { SAMPLE_HOTELS } from "./data/hotels";
+export * from "./backoffice";
